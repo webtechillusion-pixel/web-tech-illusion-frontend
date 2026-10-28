@@ -6,6 +6,7 @@ import NotificationBanner from './components/NotificationBanner';
 import LoadingSpinner from './components/LoadingSpinner';
 import SeoHead from './components/SeoHead';
 import ScrollToTop from './components/ScrollToTop';
+import LeadPopupModal from './components/LeadPopupModal';
 import './App.css';
 
 const Home = lazy(() => import('./pages/Home'));
@@ -34,6 +35,7 @@ function App() {
         <div className="App">
           <SeoHead />
           <Navbar />
+          <LeadPopupModal />
           <main className="pt-16 sm:pt-20 lg:pt-24">
             <Suspense fallback={<LoadingSpinner size="lg" className="min-h-[50vh]" />}>
               <Routes>

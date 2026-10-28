@@ -621,26 +621,28 @@ const Dashboard = () => {
   };
 
   const exportContacts = () => {
-    const headers = ['Name', 'Email', 'Phone', 'Message', 'Status', 'Date'];
+    const headers = ['Name', 'Email', 'WhatsApp / Phone', 'Requirement', 'Message', 'Source', 'Status', 'Date'];
     const csvContent = [headers.join(',')];
     
     contacts.forEach(contact => {
       const row = [
-        contact.name || '',
-        contact.email || '',
-        contact.phone || '',
-        (contact.message || '').replace(/,/g, ';'),
-        contact.status || '',
-        new Date(contact.createdAt).toLocaleDateString()
+        `"${(contact.name || '').replace(/"/g, '""')}"`,
+        `"${(contact.email || '').replace(/"/g, '""')}"`,
+        `"${(contact.whatsapp || contact.phone || '').replace(/"/g, '""')}"`,
+        `"${(contact.requirement || contact.projectType || '').replace(/"/g, '""')}"`,
+        `"${(contact.message || '').replace(/"/g, '""')}"`,
+        `"${(contact.source || 'Website').replace(/"/g, '""')}"`,
+        `"${(contact.status || 'new').replace(/"/g, '""')}"`,
+        `"${new Date(contact.createdAt).toLocaleString()}"`
       ];
       csvContent.push(row.join(','));
     });
     
-    const blob = new Blob([csvContent.join('\n')], { type: 'text/csv' });
+    const blob = new Blob([csvContent.join('\n')], { type: 'text/csv;charset=utf-8;' });
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `contacts_${new Date().toISOString().split('T')[0]}.csv`;
+    a.download = `leads_contacts_${new Date().toISOString().split('T')[0]}.csv`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -903,60 +905,120 @@ const Dashboard = () => {
                 <table className="min-w-full divide-y divide-gray-200">
                   <thead className="bg-gray-50">
                     <tr>
-                      <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Contact Info</th>
-                      <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Message</th>
+                      <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Lead Info</th>
+                      <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">WhatsApp / Phone</th>
+                      <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Requirement</th>
                       <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Date</th>
                       <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Status</th>
                       <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="bg-white divide-y divide-gray-200">
-                    {contacts.map((contact) => (
+                    {contacts.map((contact) => {
+                      const cleanPhone = (contact.whatsapp || contact.phone || '').replace(/\D/g, '');
+                      const formattedPhone = cleanPhone.length === 10 ? `+91 ${cleanPhone}` : (contact.whatsapp || contact.phone || 'No phone');
+                      const waLink = cleanPhone ? `https://wa.me/91${cleanPhone.slice(-10)}?text=${encodeURIComponent(`Hi ${contact.name}, thank you for contacting WebTech Illusion regarding your requirement (${contact.requirement || contact.projectType || 'your project'}). How can we help you?`)}` : null;
+
+                      return (
                       <tr key={contact._id} className="hover:bg-gray-50 transition-colors">
                         <td className="px-6 py-4">
                           <div className="flex items-center">
-                            <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                            <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3 shrink-0">
                               <i className="fas fa-user text-blue-600"></i>
                             </div>
                             <div>
                               <div className="text-sm font-semibold text-gray-900">{contact.name}</div>
-                              <div className="text-sm text-gray-500">{contact.email || 'No email'}</div>
-                              <div className="text-sm text-gray-500">{contact.phone}</div>
+                              <div className="text-xs text-gray-500">
+                                {contact.email ? (
+                                  <a href={`mailto:${contact.email}`} className="hover:text-blue-600 hover:underline">
+                                    {contact.email}
+                                  </a>
+                                ) : (
+                                  <span className="text-gray-400">No email</span>
+                                )}
+                              </div>
+                              {contact.source && (
+                                <span className={`inline-block mt-1 px-2 py-0.5 text-[10px] font-semibold rounded-full ${
+                                  contact.source.toLowerCase().includes('ad') || contact.source.toLowerCase().includes('popup')
+                                    ? 'bg-amber-100 text-amber-800 border border-amber-300'
+                                    : 'bg-blue-50 text-blue-700 border border-blue-200'
+                                }`}>
+                                  ⚡ {contact.source}
+                                </span>
+                              )}
                             </div>
                           </div>
                         </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="text-sm font-semibold text-gray-900 flex items-center gap-1.5">
+                            <i className="fab fa-whatsapp text-emerald-600 text-base"></i>
+                            <span>{formattedPhone}</span>
+                          </div>
+                          {waLink && (
+                            <a
+                              href={waLink}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-md mt-1 transition-colors"
+                            >
+                              <i className="fab fa-whatsapp"></i> Chat on WhatsApp
+                            </a>
+                          )}
+                        </td>
                         <td className="px-6 py-4">
                           <div className="text-sm text-gray-900 max-w-xs">
-                            {contact.message ? (contact.message.length > 100 ? contact.message.substring(0, 100) + '...' : contact.message) : 'No message'}
+                            {(contact.requirement || contact.projectType) && (
+                              <div className="inline-block px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-1">
+                                📌 {contact.requirement || contact.projectType}
+                              </div>
+                            )}
+                            <div className="text-xs text-gray-600 line-clamp-2">
+                              {contact.message && contact.message !== contact.requirement ? contact.message : (contact.requirement ? '' : 'No details provided')}
+                            </div>
                           </div>
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <td className="px-6 py-4 whitespace-nowrap text-xs text-gray-500">
                           {formatDate(contact.createdAt)}
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
                           <select
                             value={contact.status}
                             onChange={(e) => updateContactStatus(contact._id, e.target.value)}
-                            className="text-sm border border-gray-300 rounded-lg px-3 py-1 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="text-xs font-semibold border border-gray-300 rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white shadow-sm"
                           >
-                            <option value="new">🔴 New</option>
-                            <option value="read">🟡 Read</option>
-                            <option value="responded">🟢 Responded</option>
+                            <option value="new">🔴 New Lead</option>
+                            <option value="read">🟡 In Discussion</option>
+                            <option value="responded">🟢 Converted / Responded</option>
                           </select>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-sm">
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteContact(contact._id)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-red-600 hover:text-red-800 bg-red-50 hover:bg-red-100 rounded-lg transition-colors cursor-pointer"
-                            title="Delete Contact Submission"
-                          >
-                            <i className="fas fa-trash"></i>
-                            <span>Delete</span>
-                          </button>
+                          <div className="flex items-center gap-2">
+                            {waLink && (
+                              <a
+                                href={waLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors"
+                                title="Instant WhatsApp"
+                              >
+                                <i className="fab fa-whatsapp"></i>
+                                <span>WhatsApp</span>
+                              </a>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteContact(contact._id)}
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-red-600 hover:text-red-800 bg-red-50 hover:bg-red-100 rounded-lg transition-colors cursor-pointer"
+                              title="Delete Submission"
+                            >
+                              <i className="fas fa-trash"></i>
+                              <span>Delete</span>
+                            </button>
+                          </div>
                         </td>
                       </tr>
-                    ))}
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
