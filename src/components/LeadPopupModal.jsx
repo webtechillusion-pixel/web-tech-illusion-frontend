@@ -9,9 +9,7 @@ import {
   FiShield,
   FiClock,
   FiZap,
-  FiStar,
-  FiCheck,
-  FiLayers
+  FiStar
 } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import { buildApiUrl } from '../config/api';
@@ -28,12 +26,42 @@ const REQUIREMENT_OPTIONS = [
 
 const QUICK_TAGS = ['Website', 'E-Commerce', 'Mobile App', 'SEO / Ads'];
 
+const COUNTRY_CODES = [
+  { code: '+91', flag: '🇮🇳', name: 'India' },
+  { code: '+1', flag: '🇺🇸', name: 'USA / Canada' },
+  { code: '+44', flag: '🇬🇧', name: 'UK' },
+  { code: '+971', flag: '🇦🇪', name: 'UAE' },
+  { code: '+966', flag: '🇸🇦', name: 'Saudi Arabia' },
+  { code: '+61', flag: '🇦🇺', name: 'Australia' },
+  { code: '+65', flag: '🇸🇬', name: 'Singapore' },
+  { code: '+49', flag: '🇩🇪', name: 'Germany' },
+  { code: '+33', flag: '🇫🇷', name: 'France' },
+  { code: '+974', flag: '🇶🇦', name: 'Qatar' },
+  { code: '+968', flag: '🇴🇲', name: 'Oman' },
+  { code: '+965', flag: '🇰🇼', name: 'Kuwait' },
+  { code: '+60', flag: '🇲🇾', name: 'Malaysia' },
+  { code: '+27', flag: '🇿🇦', name: 'South Africa' },
+  { code: '+64', flag: '🇳🇿', name: 'New Zealand' },
+  { code: '+31', flag: '🇳🇱', name: 'Netherlands' },
+  { code: '+41', flag: '🇨🇭', name: 'Switzerland' },
+  { code: '+39', flag: '🇮🇹', name: 'Italy' },
+  { code: '+34', flag: '🇪🇸', name: 'Spain' },
+  { code: '+81', flag: '🇯🇵', name: 'Japan' },
+  { code: '+880', flag: '🇧🇩', name: 'Bangladesh' },
+  { code: '+977', flag: '🇳🇵', name: 'Nepal' },
+  { code: '+94', flag: '🇱🇰', name: 'Sri Lanka' },
+  { code: 'other', flag: '🌐', name: 'Other (+)' }
+];
+
 const LeadPopupModal = () => {
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
+
+  const [countryCode, setCountryCode] = useState('+91');
+  const [customCountryCode, setCustomCountryCode] = useState('');
 
   const [formData, setFormData] = useState({
     name: '',
@@ -42,6 +70,8 @@ const LeadPopupModal = () => {
     requirement: 'Website Design & Development',
     note: ''
   });
+
+  const [submittedPhone, setSubmittedPhone] = useState('');
 
   // Do not show on admin panel
   const isAdminRoute = location.pathname.startsWith('/dashboard');
@@ -91,12 +121,24 @@ const LeadPopupModal = () => {
     e.preventDefault();
     setError('');
 
-    // Clean and validate 10-digit WhatsApp number
-    const cleanWhatsapp = formData.whatsapp.replace(/\D/g, '');
-    if (cleanWhatsapp.length < 10) {
-      setError('Please provide a valid 10-digit WhatsApp phone number');
+    // Clean phone number digits
+    const rawDigits = formData.whatsapp.replace(/\D/g, '');
+    if (!rawDigits || rawDigits.length < 6 || rawDigits.length > 15) {
+      setError('Please provide a valid phone/WhatsApp number (6 to 15 digits)');
       return;
     }
+
+    if (countryCode === 'other' && !customCountryCode.trim()) {
+      setError('Please enter your country code (e.g. 1, 44, 971)');
+      return;
+    }
+
+    const activeCode = countryCode === 'other'
+      ? (customCountryCode.startsWith('+') ? customCountryCode.trim() : `+${customCountryCode.trim()}`)
+      : countryCode;
+
+    const fullPhoneNumber = `${activeCode} ${rawDigits}`;
+    setSubmittedPhone(fullPhoneNumber);
 
     setLoading(true);
 
@@ -107,8 +149,8 @@ const LeadPopupModal = () => {
         body: JSON.stringify({
           name: formData.name.trim(),
           email: formData.email.trim(),
-          phone: cleanWhatsapp,
-          whatsapp: cleanWhatsapp,
+          phone: fullPhoneNumber,
+          whatsapp: fullPhoneNumber,
           requirement: formData.requirement,
           projectType: formData.requirement,
           message: formData.note ? `${formData.requirement} - ${formData.note}` : formData.requirement,
@@ -232,11 +274,11 @@ const LeadPopupModal = () => {
                     ))}
                     <span className="font-bold text-white text-xs ml-1">4.9 / 5</span>
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-0.5">150+ Happy Clients &amp; Projects</p>
+                  <p className="text-[11px] text-slate-400 mt-0.5">150+ Happy Clients Worldwide</p>
                 </div>
                 <div className="text-right">
                   <span className="inline-block px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                    Active Online
+                    Online Now
                   </span>
                 </div>
               </div>
@@ -266,7 +308,7 @@ const LeadPopupModal = () => {
                   </div>
                   <h3 className="text-2xl font-extrabold text-slate-900 mb-2">Inquiry Received!</h3>
                   <p className="text-sm text-slate-600 max-w-md mx-auto mb-6 leading-relaxed">
-                    Thank you, <span className="font-bold text-slate-900">{formData.name}</span>. Our technical consultant is preparing your project proposal and will reach out to you on WhatsApp (<span className="font-semibold text-slate-900">+91 {formData.whatsapp}</span>) shortly.
+                    Thank you, <span className="font-bold text-slate-900">{formData.name}</span>. Our technical consultant is preparing your project proposal and will connect with you on WhatsApp (<span className="font-semibold text-slate-900">{submittedPhone}</span>) shortly.
                   </p>
 
                   <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -353,34 +395,72 @@ const LeadPopupModal = () => {
                       </div>
                     </div>
 
-                    {/* WhatsApp Phone Number */}
+                    {/* WhatsApp Phone Number with Selectable Country Code */}
                     <div>
                       <div className="flex items-center justify-between mb-1">
                         <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
                           <FaWhatsapp className="text-emerald-600 text-xs" />
-                          <span>WhatsApp Number</span>
+                          <span>WhatsApp / Phone Number</span>
                           <span className="text-red-500">*</span>
                         </label>
                         <span className="text-[10px] text-emerald-600 font-semibold">
-                          Fastest response on WhatsApp
+                          Choose Country Code
                         </span>
                       </div>
-                      <div className="relative">
-                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500 font-bold text-xs">
-                          🇮🇳 +91
-                        </div>
+
+                      <div className="flex rounded-xl border border-slate-200 bg-slate-50 focus-within:bg-white focus-within:ring-2 focus-within:ring-emerald-500 focus-within:border-transparent transition-all overflow-hidden shadow-sm">
+                        {/* Country Code Selector */}
+                        {countryCode !== 'other' ? (
+                          <select
+                            value={countryCode}
+                            onChange={(e) => setCountryCode(e.target.value)}
+                            aria-label="Country Code"
+                            className="bg-slate-100 hover:bg-slate-200/80 border-r border-slate-200 text-slate-800 text-xs font-bold py-2.5 pl-2.5 pr-1 focus:outline-none cursor-pointer shrink-0 max-w-[130px] sm:max-w-[145px]"
+                          >
+                            {COUNTRY_CODES.map((c) => (
+                              <option key={`${c.code}-${c.name}`} value={c.code}>
+                                {c.flag} {c.code} {c.name ? `(${c.name})` : ''}
+                              </option>
+                            ))}
+                          </select>
+                        ) : (
+                          <div className="flex items-center bg-slate-100 border-r border-slate-200 px-2 shrink-0">
+                            <span className="text-xs font-bold text-slate-500 mr-0.5">+</span>
+                            <input
+                              type="text"
+                              value={customCountryCode}
+                              onChange={(e) => setCustomCountryCode(e.target.value.replace(/\D/g, ''))}
+                              placeholder="Code"
+                              maxLength="4"
+                              className="w-12 text-xs font-bold py-2 bg-transparent focus:outline-none text-slate-800"
+                              autoFocus
+                            />
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setCountryCode('+91');
+                                setCustomCountryCode('');
+                              }}
+                              className="text-[11px] text-slate-400 hover:text-red-600 ml-1 font-bold cursor-pointer"
+                              title="Reset to country list"
+                            >
+                              ✕
+                            </button>
+                          </div>
+                        )}
+
+                        {/* Phone Input */}
                         <input
                           type="tel"
                           name="whatsapp"
-                          maxLength="10"
                           value={formData.whatsapp}
                           onChange={(e) => {
-                            const val = e.target.value.replace(/\D/g, '');
+                            const val = e.target.value.replace(/[^\d\s-]/g, '');
                             setFormData((prev) => ({ ...prev, whatsapp: val }));
                           }}
                           required
-                          placeholder="10-digit mobile number"
-                          className="w-full pl-15 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all placeholder:text-slate-400 font-semibold text-slate-800 tracking-wide"
+                          placeholder={countryCode === '+91' ? '10-digit mobile number' : 'Your mobile / WhatsApp number'}
+                          className="w-full px-3 py-2 text-sm bg-transparent focus:outline-none font-semibold text-slate-800 tracking-wide placeholder:text-slate-400 placeholder:font-normal"
                         />
                       </div>
                     </div>

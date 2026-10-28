@@ -917,7 +917,8 @@ const Dashboard = () => {
                     {contacts.map((contact) => {
                       const cleanPhone = (contact.whatsapp || contact.phone || '').replace(/\D/g, '');
                       const formattedPhone = cleanPhone.length === 10 ? `+91 ${cleanPhone}` : (contact.whatsapp || contact.phone || 'No phone');
-                      const waLink = cleanPhone ? `https://wa.me/91${cleanPhone.slice(-10)}?text=${encodeURIComponent(`Hi ${contact.name}, thank you for contacting WebTech Illusion regarding your requirement (${contact.requirement || contact.projectType || 'your project'}). How can we help you?`)}` : null;
+                      const waNumber = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
+                      const waLink = waNumber ? `https://wa.me/${waNumber}?text=${encodeURIComponent(`Hi ${contact.name}, thank you for contacting WebTech Illusion regarding your requirement (${contact.requirement || contact.projectType || 'your project'}). How can we help you?`)}` : null;
 
                       return (
                       <tr key={contact._id} className="hover:bg-gray-50 transition-colors">
