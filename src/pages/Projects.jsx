@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   FiCode, FiShoppingCart, FiFilter, FiArrowRight,
@@ -6,6 +6,8 @@ import {
   FiMonitor, FiSmartphone
 } from 'react-icons/fi';
 import Footer from '../components/Footer';
+import Reveal from '../components/Reveal';
+import GoogleReviewButton from '../components/GoogleReviewButton';
 
 const Projects = () => {
   const [activeFilter, setActiveFilter] = useState('All Projects');
@@ -79,20 +81,24 @@ const Projects = () => {
   });
 
   return (
-    <div className="min-h-screen bg-[#f3f8ff]">
+    <div className="min-h-screen bg-[#fafbfd]">
 
       {/* ------ Hero ------ */}
-      <section className="relative pt-32 pb-16 overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-[#edf4ff]/50 pointer-events-none"></div>
-        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#2563eb]/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+      <section className="relative pt-28 sm:pt-32 pb-16 overflow-hidden bg-studio-grid border-b border-slate-200/80">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(37,99,235,0.08),_transparent_55%)] pointer-events-none"></div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8 text-center">
-          <span className="section-badge mb-4">Our Work</span>
-          <h1 className="text-5xl md:text-6xl font-black text-[#0f172a] mb-6 leading-tight">
+          <div className="animate-fadeIn">
+            <span className="section-badge mb-5">Our Work</span>
+          </div>
+          <h1 className="animate-slideUp text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#090d16] mb-5 leading-tight">
             Our <span className="text-[#2563eb]">Projects</span>
           </h1>
-          <p className="text-xl text-[#6b7280] max-w-3xl mx-auto leading-relaxed">
-            Explore our portfolio of successful digital solutions that showcase our expertise.
+          <p className="animate-slideUp text-base sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed mb-8" style={{ animationDelay: '90ms' }}>
+            Explore our portfolio of successful digital solutions that showcase our engineering craft.
           </p>
+          <div className="animate-slideUp flex justify-center" style={{ animationDelay: '160ms' }}>
+            <GoogleReviewButton variant="hero" />
+          </div>
         </div>
       </section>
 

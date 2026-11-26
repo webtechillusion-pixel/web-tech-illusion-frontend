@@ -90,31 +90,32 @@ const Blog = () => {
     categoryColors[cat] || { bg: '#edf4ff', color: '#2563eb' };
 
   return (
-    <div className="min-h-screen bg-[#f3f8ff]">
+    <div className="min-h-screen bg-[#fafbfd]">
 
       {/* ------ Hero ------ */}
-      <section className="relative pt-28 sm:pt-32 pb-12 sm:pb-16 overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-[#edf4ff]/50 pointer-events-none"></div>
-        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#2563eb]/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+      <section className="relative pt-28 sm:pt-32 pb-12 sm:pb-16 overflow-hidden bg-studio-grid border-b border-slate-200/80">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(37,99,235,0.08),_transparent_55%)] pointer-events-none"></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="section-badge mb-4">Our Blog</span>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#0f172a] mb-4 sm:mb-6 leading-tight break-words">
-            Latest Insights &<br />
+          <div className="animate-fadeIn">
+            <span className="section-badge mb-5">Our Blog</span>
+          </div>
+          <h1 className="animate-slideUp text-3xl sm:text-5xl md:text-6xl font-extrabold text-[#090d16] mb-4 sm:mb-6 leading-tight break-words">
+            Latest Insights &amp;<br />
             <span className="text-[#2563eb]">Expert Articles</span>
           </h1>
-          <p className="text-base sm:text-lg text-[#6b7280] mb-8 sm:mb-10 max-w-2xl mx-auto leading-relaxed">
+          <p className="animate-slideUp text-base sm:text-lg text-slate-600 mb-8 sm:mb-10 max-w-2xl mx-auto leading-relaxed" style={{ animationDelay: '90ms' }}>
             Stay updated with the latest trends, tips, and insights in web development, design, and digital marketing.
           </p>
 
           {/* Search */}
-          <div className="max-w-xl mx-auto relative px-2 sm:px-0">
-            <FiSearch className="absolute left-6 sm:left-4 top-1/2 -translate-y-1/2 text-[#9ca3af] w-5 h-5 pointer-events-none" />
+          <div className="animate-slideUp max-w-xl mx-auto relative px-2 sm:px-0" style={{ animationDelay: '160ms' }}>
+            <FiSearch className="absolute left-6 sm:left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5 pointer-events-none" />
             <input
               type="text"
               placeholder="Search articles..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-12 pr-6 py-3.5 sm:py-4 bg-white border border-[#dfeafc] rounded-2xl text-[#0f172a] placeholder-[#cbd5e1] focus:outline-none focus:border-[#2563eb] transition-colors shadow-sm text-sm"
+              className="w-full pl-12 pr-6 py-3.5 sm:py-4 bg-white border border-slate-200 rounded-2xl text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 transition-colors shadow-xs text-sm"
             />
           </div>
 

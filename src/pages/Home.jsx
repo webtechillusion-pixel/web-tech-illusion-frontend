@@ -10,6 +10,8 @@ import {
   FiExternalLink, FiSliders, FiArrowUp, FiBell
 } from 'react-icons/fi';
 import Footer from '../components/Footer';
+import Reveal from '../components/Reveal';
+import GoogleReviewButton from '../components/GoogleReviewButton';
 import logo from '../assets/illusionlogo.jpeg';
 import apiConfig from '../config/api';
 
@@ -227,115 +229,131 @@ const Home = () => {
      RENDER
      ================================================================ */
   return (
-    <div className="min-h-screen bg-[#f3f8ff] text-[#1f2937] font-sans">
+    <div className="min-h-screen bg-[#fafbfd] text-[#0f172a] font-sans">
 
-      <section className="relative pt-12 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(96,165,250,0.18),_transparent_30%),radial-gradient(circle_at_bottom_right,_rgba(37,99,235,0.14),_transparent_28%)]"></div>
-        <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-[#60a5fa]/10 rounded-full blur-[140px] pointer-events-none -z-10"></div>
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#0f172a]/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+      {/* --- 1. BESPOKE STUDIO HERO --- */}
+      <section className="relative pt-10 sm:pt-14 pb-20 sm:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-studio-grid border-b border-slate-200/80">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(37,99,235,0.08),_transparent_50%),radial-gradient(ellipse_at_bottom_right,_rgba(15,23,42,0.04),_transparent_50%)] pointer-events-none"></div>
 
         <div className="max-w-7xl mx-auto relative">
-          <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-center">
+          <div className="grid lg:grid-cols-[1.08fr_0.92fr] gap-12 lg:gap-14 items-center">
 
             <div className="pt-0 lg:pt-2">
-              <div className="inline-flex items-center gap-3 mb-7 px-4 py-2 rounded-full bg-white/90 border border-[#dfeafc] shadow-[0_8px_20px_rgba(37,99,235,0.08)] backdrop-blur-sm">
-                <img src={logo} alt="WebTech Illusion" className="w-8 h-8 rounded-full object-cover ring-2 ring-white shadow-sm" />
-                <span className="text-sm font-bold text-[#0f172a] tracking-[0.12em] uppercase">WebTech Illusion</span>
-              </div>
-
-              <h1 className="text-3xl sm:text-5xl lg:text-[4.2rem] lg:leading-[1.05] font-black text-[#0f172a] tracking-[-0.04em] mb-6 break-words">
-                Best Software Company in Lucknow<br />
-                for Website Design, Web Apps &{' '}
-                <span className="inline-block text-[#2563eb]">
+              <h1 className="animate-slideUp text-3xl sm:text-5xl lg:text-[3.75rem] lg:leading-[1.07] font-extrabold text-[#090d16] tracking-[-0.03em] mb-6 break-words">
+                Best Software Company in Lucknow for Web, Apps &amp;{' '}
+                <span className="text-[#2563eb] inline-block">
                   <Typewriter
                     words={['Digital Marketing', 'SEO Growth', 'Custom Software', 'Business Results']}
-                    className=""
                   />
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg text-[#475569] leading-relaxed mb-8 max-w-xl">
-                WebTech Illusion is a trusted web development company in Lucknow and digital marketing agency helping startups, local brands, and growing businesses with custom websites, mobile apps, SEO, and conversion-focused digital growth strategies.
+              <p className="animate-slideUp text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-xl" style={{ animationDelay: '100ms' }}>
+                WebTech Illusion is a full-stack software and digital growth studio helping startups and established brands ship fast websites, scalable mobile apps, and measurable SEO campaigns.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 mb-10">
+              <div className="animate-slideUp flex flex-col sm:flex-row gap-3.5 mb-7" style={{ animationDelay: '180ms' }}>
                 <button
                   onClick={scrollToConsultation}
-                  className="button-shine inline-flex items-center justify-center px-7 py-4 bg-gradient-to-r from-[#0f172a] via-[#0f172a] to-[#2563eb] text-white font-bold rounded-2xl shadow-[0_16px_30px_rgba(37,99,235,0.25)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer gap-2 text-sm"
+                  className="button-shine inline-flex items-center justify-center px-7 py-3.5 bg-[#090d16] hover:bg-[#1e293b] text-white font-semibold rounded-xl shadow-[0_12px_24px_-8px_rgba(9,13,22,0.45)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer gap-2 text-sm"
                 >
                   Start Your Project <FiArrowRight className="w-4 h-4" />
                 </button>
                 <Link
                   to="/projects"
-                  className="inline-flex items-center justify-center px-7 py-4 bg-white text-[#0f172a] font-bold rounded-2xl border border-[#dfeafc] shadow-[0_8px_18px_rgba(15,23,42,0.04)] hover:border-[#2563eb] hover:shadow-[0_10px_22px_rgba(37,99,235,0.12)] transition-all duration-300 gap-2 text-sm"
+                  className="inline-flex items-center justify-center px-7 py-3.5 bg-white text-slate-900 font-semibold rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 shadow-xs transition-all duration-300 gap-2 text-sm"
                 >
                   See Our Work <FiChevronRight className="w-4 h-4 text-[#2563eb]" />
                 </Link>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 text-sm text-[#64748b]">
-                <div className="flex -space-x-2">
-                  {['R','P','A','S'].map((l, i) => (
-                    <div key={i} className="w-9 h-9 rounded-full bg-gradient-to-br from-[#0f172a] to-[#2563eb] border-2 border-white flex items-center justify-center text-white text-xs font-bold shadow-md">
-                      {l}
-                    </div>
-                  ))}
+              {/* Google Review CTA + Trust Strip right below Hero buttons */}
+              <div className="animate-slideUp flex flex-wrap items-center gap-5 pt-2" style={{ animationDelay: '260ms' }}>
+                <GoogleReviewButton variant="hero" />
+
+                <div className="flex items-center gap-3 text-xs sm:text-sm text-slate-500">
+                  <div className="flex -space-x-2">
+                    {['R', 'P', 'A', 'S'].map((l, i) => (
+                      <div key={i} className="w-8 h-8 rounded-full bg-[#090d16] border-2 border-white flex items-center justify-center text-white text-[11px] font-bold shadow-xs">
+                        {l}
+                      </div>
+                    ))}
+                  </div>
+                  <span>Trusted by <strong className="text-slate-900 font-semibold">50+ businesses</strong> globally</span>
                 </div>
-                <span>Trusted by <strong className="text-[#0f172a]">50+ businesses</strong> across India & worldwide</span>
               </div>
             </div>
 
-            <div className="relative">
-              <div className="absolute -inset-5 bg-gradient-to-br from-[#bfdbfe] via-transparent to-[#dbeafe] blur-3xl opacity-70 rounded-[2rem] -z-10"></div>
+            {/* Right Column: Editorial Dark Studio Showcase */}
+            <div className="relative animate-slideUp" style={{ animationDelay: '160ms' }}>
+              <div className="relative rounded-3xl bg-[#090d16] text-white p-6 sm:p-8 shadow-[0_24px_60px_-15px_rgba(9,13,22,0.35)] border border-slate-800 overflow-hidden">
+                <div className="absolute -top-20 -right-20 w-56 h-56 bg-[#2563eb]/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div className="absolute -bottom-16 -left-16 w-48 h-48 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-              <div className="space-y-5">
-                <div className="grid grid-cols-3 gap-2 sm:gap-4">
+                {/* Top Window Bar */}
+                <div className="flex items-center justify-between pb-5 mb-6 border-b border-white/10">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                    <span className="ml-2 text-[11px] font-mono text-slate-400">studio.webtechillusion.com</span>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[10px] font-mono text-sky-300">
+                    99.9% Uptime SLA
+                  </span>
+                </div>
+
+                {/* Metrics Row */}
+                <div className="grid grid-cols-3 gap-3 mb-6">
                   {[
-                    { value: <Counter end={150} suffix="+" />, label: 'Projects', color: '#0f172a' },
-                    { value: <Counter end={50} suffix="+" />, label: 'Clients', color: '#2563eb' },
-                    { value: <Counter end={5} suffix="+" />, label: 'Years', color: '#059669' },
+                    { value: <Counter end={150} suffix="+" />, label: 'Shipped', accent: 'text-white' },
+                    { value: <Counter end={50} suffix="+" />, label: 'Clients', accent: 'text-sky-400' },
+                    { value: <Counter end={5} suffix="+" />, label: 'Years Exp.', accent: 'text-emerald-400' },
                   ].map((s, i) => (
-                    <div key={i} className="bg-white/90 rounded-2xl p-2.5 sm:p-4 border border-[#dfeafc] shadow-[0_12px_24px_rgba(15,23,42,0.05)] text-center backdrop-blur-sm">
-                      <div className="text-xl sm:text-3xl font-black mb-1" style={{ color: s.color }}>{s.value}</div>
-                      <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.12em] text-[#64748b] font-semibold">{s.label}</p>
+                    <div key={i} className="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5 text-center hover:bg-white/[0.07] transition-colors">
+                      <div className={`text-xl sm:text-2xl font-extrabold ${s.accent}`}>{s.value}</div>
+                      <p className="text-[10px] uppercase tracking-[0.1em] text-slate-400 font-semibold mt-1">{s.label}</p>
                     </div>
                   ))}
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                {/* Capabilities 2x2 Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                   {[
-                    { icon: <FiCode className="w-5 h-5" />, title: 'Web Development', desc: 'Fast, modern websites', iconBg: '#dbeafe', iconColor: '#2563eb' },
-                    { icon: <FiSmartphone className="w-5 h-5" />, title: 'Mobile Apps', desc: 'iOS & Android solutions', iconBg: '#e0f2fe', iconColor: '#0284c7' },
-                    { icon: <FiShoppingCart className="w-5 h-5" />, title: 'E-Commerce', desc: 'Stores that convert', iconBg: '#d1fae5', iconColor: '#059669' },
-                    { icon: <FiTrendingUp className="w-5 h-5" />, title: 'Digital Growth', desc: 'SEO & strategy', iconBg: '#eff6ff', iconColor: '#2563eb' },
+                    { icon: <FiCode className="w-4 h-4" />, title: 'Web Engineering', desc: 'React, Next.js & Node', color: 'text-sky-400 bg-sky-500/10 border-sky-500/20' },
+                    { icon: <FiSmartphone className="w-4 h-4" />, title: 'Mobile Apps', desc: 'iOS & Android native UX', color: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/20' },
+                    { icon: <FiShoppingCart className="w-4 h-4" />, title: 'E-Commerce', desc: 'High-converting stores', color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20' },
+                    { icon: <FiTrendingUp className="w-4 h-4" />, title: 'SEO & Ads Growth', desc: 'Data-driven ROI funnels', color: 'text-amber-400 bg-amber-500/10 border-amber-500/20' },
                   ].map((card, i) => (
-                    <div key={i} className="bg-white/90 rounded-2xl p-4 sm:p-5 border border-[#dfeafc] shadow-[0_14px_28px_rgba(15,23,42,0.05)] hover:-translate-y-1 hover:shadow-[0_18px_30px_rgba(37,99,235,0.12)] transition-all duration-300 group">
-                      <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform" style={{ background: card.iconBg, color: card.iconColor }}>
+                    <div key={i} className="rounded-xl bg-white/[0.03] border border-white/10 p-3.5 hover:border-white/20 hover:bg-white/[0.06] transition-all duration-300 group flex items-start gap-3">
+                      <div className={`w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform ${card.color}`}>
                         {card.icon}
                       </div>
-                      <h3 className="text-sm font-bold text-[#0f172a] mb-1">{card.title}</h3>
-                      <p className="text-xs text-[#64748b]">{card.desc}</p>
+                      <div>
+                        <h3 className="text-xs font-bold text-white">{card.title}</h3>
+                        <p className="text-[11px] text-slate-400 mt-0.5">{card.desc}</p>
+                      </div>
                     </div>
                   ))}
                 </div>
 
-                <div className="bg-gradient-to-r from-[#0f172a] to-[#1d4ed8] rounded-2xl p-5 shadow-[0_18px_32px_rgba(29,78,216,0.24)] text-white">
-                  <div className="flex items-center justify-between gap-3">
-                    <div>
-                      <p className="text-white/70 text-[11px] uppercase tracking-[0.12em] mb-2">Client satisfaction</p>
-                      <div className="flex items-center gap-2">
-                        <span className="text-3xl font-black text-white">5.0</span>
-                        <div className="flex gap-1">
-                          {[...Array(5)].map((_, i) => (
-                            <FiStar key={i} className="w-4 h-4 text-[#bfdbfe] fill-current" />
-                          ))}
-                        </div>
+                {/* Bottom Studio Strip */}
+                <div className="rounded-2xl bg-gradient-to-r from-[#1e293b] to-[#0f172a] border border-white/10 p-4 flex items-center justify-between gap-4">
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[0.12em] text-slate-400 mb-1">Client Rating</p>
+                    <div className="flex items-center gap-2">
+                      <span className="text-2xl font-extrabold text-white">5.0</span>
+                      <div className="flex gap-0.5">
+                        {[...Array(5)].map((_, i) => (
+                          <FiStar key={i} className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                        ))}
                       </div>
                     </div>
-                    <div className="text-right">
-                      <p className="text-white/70 text-[11px] uppercase tracking-[0.12em] mb-2">Avg. load</p>
-                      <span className="text-2xl font-black text-emerald-300">0.3s</span>
-                    </div>
+                  </div>
+                  <div className="h-8 w-px bg-white/10"></div>
+                  <div className="text-right">
+                    <p className="text-[10px] uppercase tracking-[0.12em] text-slate-400 mb-1">Avg. Speed</p>
+                    <span className="text-xl font-extrabold text-emerald-400">0.3s Load</span>
                   </div>
                 </div>
               </div>
@@ -370,22 +388,24 @@ const Home = () => {
       </section>
 
       {/* --- 3. SERVICES GRID --- */}
-      <section className="py-28 px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <span className="section-badge">
-            <FiLayers className="w-3.5 h-3.5" /> Comprehensive Capabilities
-          </span>
-          <div className="divider"></div>
-          <h2 className="text-3xl sm:text-5xl font-black text-[#0f172a] tracking-tight leading-tight mt-2">
-            End-to-End Technology <br />
-            <span className="text-[#2563eb]">Built for Modern Scale</span>
-          </h2>
-          <p className="text-[#6b7280] text-base sm:text-lg mt-4 leading-relaxed">
-            From initial concept wireframes to enterprise deployment and AI automation, we craft robust digital systems designed to outperform competitors.
-          </p>
-        </div>
+      <section className="py-24 px-6 lg:px-8 max-w-7xl mx-auto">
+        <Reveal>
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="section-badge">
+              <FiLayers className="w-3.5 h-3.5 text-[#2563eb]" /> Comprehensive Capabilities
+            </span>
+            <div className="divider"></div>
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-[#090d16] tracking-tight leading-tight mt-2">
+              End-to-End Technology <br />
+              <span className="text-[#2563eb]">Built for Modern Scale</span>
+            </h2>
+            <p className="text-slate-500 text-base sm:text-lg mt-4 leading-relaxed">
+              From initial concept wireframes to enterprise deployment and AI automation, we craft robust digital systems designed to outperform competitors.
+            </p>
+          </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[
             {
               icon: <FiCode className="w-6 h-6" />,
@@ -430,37 +450,36 @@ const Home = () => {
               iconBg: '#fef9c3', iconColor: '#ca8a04',
             },
           ].map((service, index) => (
-            <div
-              key={index}
-              className="group p-8 rounded-3xl bg-white border border-[#dfeafc] hover:border-[#2563eb] transition-all duration-300 hover:-translate-y-1.5 shadow-sm hover:shadow-md flex flex-col justify-between"
-            >
-              <div>
-                <div
-                  className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"
-                  style={{ background: service.iconBg, color: service.iconColor }}
-                >
-                  {service.icon}
+            <Reveal key={index} delay={index * 70}>
+              <div className="studio-card group p-7 rounded-2xl h-full flex flex-col justify-between">
+                <div>
+                  <div
+                    className="w-12 h-12 rounded-xl flex items-center justify-center mb-6 group-hover:scale-105 transition-transform"
+                    style={{ background: service.iconBg, color: service.iconColor }}
+                  >
+                    {service.icon}
+                  </div>
+                  <h3 className="text-lg font-bold text-[#090d16] mb-2.5">{service.title}</h3>
+                  <p className="text-slate-500 text-sm leading-relaxed mb-6">{service.desc}</p>
+                  <ul className="space-y-2.5 mb-7 text-xs text-slate-600 font-medium">
+                    {service.features.map((f, fi) => (
+                      <li key={fi} className="flex items-center gap-2">
+                        <span className="w-4 h-4 rounded-full flex items-center justify-center text-[10px]" style={{ background: service.iconBg, color: service.iconColor }}>✓</span>
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <h3 className="text-xl font-bold text-[#0f172a] mb-3">{service.title}</h3>
-                <p className="text-[#6b7280] text-sm leading-relaxed mb-6">{service.desc}</p>
-                <ul className="space-y-2.5 mb-8 text-xs text-[#4b5563] font-medium">
-                  {service.features.map((f, fi) => (
-                    <li key={fi} className="flex items-center gap-2">
-                      <span className="w-4 h-4 rounded-full flex items-center justify-center text-[10px]" style={{ background: service.iconBg, color: service.iconColor }}>✓</span>
-                      {f}
-                    </li>
-                  ))}
-                </ul>
+                <Link
+                  to="/services"
+                  className="inline-flex items-center text-xs font-bold transition-colors mt-auto pt-4 border-t border-slate-100"
+                  style={{ color: service.iconColor }}
+                >
+                  Explore Service Details
+                  <FiArrowRight className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" />
+                </Link>
               </div>
-              <Link
-                to="/services"
-                className="inline-flex items-center text-xs font-bold transition-colors mt-auto pt-4 border-t border-[#edf4ff]"
-                style={{ color: service.iconColor }}
-              >
-                Explore Service Details
-                <FiArrowRight className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -1038,8 +1057,9 @@ const Home = () => {
       </section>
 
       {/* --------- 10. CONSULTATION FORM --------- */}
-      <section id="consultation-section" className="py-28 px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="rounded-3xl border border-[#dfeafc] bg-white p-8 sm:p-14 shadow-sm relative overflow-hidden">
+      <section id="consultation-section" className="py-24 px-6 lg:px-8 max-w-7xl mx-auto">
+        <Reveal>
+        <div className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-14 shadow-[0_12px_40px_-16px_rgba(15,23,42,0.08)] relative overflow-hidden">
           {/* Gold corner glow */}
           <div className="absolute top-0 left-0 w-96 h-96 bg-[#2563eb]/5 rounded-br-full pointer-events-none"></div>
 
@@ -1193,29 +1213,30 @@ const Home = () => {
             </div>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* --------- Floating Buttons --------- */}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+      <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5">
         {/* Scroll to Top Button */}
         {showScrollTop && (
           <button
             type="button"
             onClick={scrollToTop}
-            className="w-16 h-16 bg-white hover:bg-[#f3f8ff] text-[#0f172a] rounded-full flex items-center justify-center shadow-lg border border-[#dfeafc] hover:border-[#2563eb] transition-all hover:scale-110 cursor-pointer"
+            className="w-12 h-12 bg-white hover:bg-slate-50 text-[#090d16] rounded-full flex items-center justify-center shadow-lg border border-slate-200 hover:border-slate-300 transition-all hover:scale-105 cursor-pointer"
             title="Back to Top"
           >
-            <FiArrowUp className="w-8 h-8" />
+            <FiArrowUp className="w-5 h-5" />
           </button>
         )}
         
         {/* Call Button */}
         <a
           href="tel:+917379118083"
-          className="w-16 h-16 bg-gradient-to-br from-[#c8a96e] to-[#b59757] text-white rounded-full flex items-center justify-center shadow-xl hover:shadow-[#c8a96e]/50 transition-all hover:scale-110"
+          className="w-12 h-12 bg-[#090d16] hover:bg-[#1e293b] text-white rounded-full flex items-center justify-center shadow-lg border border-white/10 transition-all hover:scale-105"
           title="Call +91 73791 18083"
         >
-          <FiPhone className="w-8 h-8" />
+          <FiPhone className="w-5 h-5" />
         </a>
         
         {/* WhatsApp Button */}
@@ -1223,10 +1244,10 @@ const Home = () => {
           href="https://wa.me/917379118083"
           target="_blank"
           rel="noreferrer"
-          className="w-16 h-16 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full flex items-center justify-center shadow-xl transition-all hover:scale-110"
+          className="w-12 h-12 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full flex items-center justify-center shadow-lg transition-all hover:scale-105"
           title="WhatsApp Us"
         >
-          <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488" />
           </svg>
         </a>

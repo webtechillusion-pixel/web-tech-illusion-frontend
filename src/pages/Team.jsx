@@ -27,19 +27,23 @@ const Team = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white">
-      <section className="pt-28 sm:pt-32 pb-12 sm:pb-16 bg-gradient-to-br from-gray-50 to-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-gray-900 mb-4 sm:mb-6 break-words">
-            Our <span className="text-blue-600">Team</span>
+    <div className="min-h-screen bg-[#fafbfd]">
+      <section className="relative pt-28 sm:pt-32 pb-14 sm:pb-16 overflow-hidden bg-studio-grid border-b border-slate-200/80">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(37,99,235,0.08),_transparent_55%)] pointer-events-none"></div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="animate-fadeIn">
+            <span className="section-badge mb-5">Leadership &amp; Engineers</span>
+          </div>
+          <h1 className="animate-slideUp text-3xl sm:text-5xl md:text-6xl font-extrabold text-[#090d16] mb-4 sm:mb-5 break-words">
+            Our <span className="text-[#2563eb]">Team</span>
           </h1>
-          <p className="text-base sm:text-xl text-gray-600 max-w-3xl mx-auto">
-            Meet the experienced developers and authors behind WebTech Illusion's success.
+          <p className="animate-slideUp text-base sm:text-xl text-slate-600 max-w-3xl mx-auto" style={{ animationDelay: '90ms' }}>
+            Meet the experienced developers and authors behind WebTech Illusion&apos;s success.
           </p>
         </div>
       </section>
 
-      <section className="py-12 sm:py-16 bg-white relative z-10">
+      <section className="py-12 sm:py-16 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {loading ? (
             <div className="flex justify-center py-20">

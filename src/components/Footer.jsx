@@ -1,9 +1,10 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FiMail, FiPhone, FiMapPin, FiArrowRight } from 'react-icons/fi';
 import { useSettings } from '../context/SettingsContext';
 import apiConfig from '../config/api';
 import logo from '../assets/illusionlogo.jpeg';
+import GoogleReviewButton from './GoogleReviewButton';
 
 const Footer = () => {
   const [email, setEmail] = useState('');
@@ -58,22 +59,25 @@ const Footer = () => {
   const name = companyName || 'WebTech Illusion';
 
   return (
-    <footer className="bg-[#0f172a] text-white">
+    <footer className="bg-[#090d16] text-white">
       {/* Top CTA strip */}
       <div className="border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div>
-            <h3 className="text-2xl font-bold text-white">
+            <h3 className="text-2xl font-bold text-white tracking-tight">
               Ready to build something <span className="text-[#60a5fa]">exceptional?</span>
             </h3>
-            <p className="text-white/60 text-sm mt-1">Let's turn your vision into a high-performing digital product.</p>
+            <p className="text-white/60 text-sm mt-1">Let&apos;s turn your vision into a high-performing digital product.</p>
           </div>
-          <Link
-            to="/contact"
-            className="button-shine flex-shrink-0 flex items-center gap-2 px-7 py-3.5 bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold rounded-xl transition-colors shadow-lg text-sm"
-          >
-            Start a Project <FiArrowRight className="w-4 h-4" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-3.5">
+            <GoogleReviewButton variant="footer" />
+            <Link
+              to="/contact"
+              className="button-shine flex-shrink-0 flex items-center gap-2 px-6 py-3.5 bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-semibold rounded-xl transition-all shadow-lg text-sm"
+            >
+              Start a Project <FiArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -82,15 +86,15 @@ const Footer = () => {
 
         {/* Brand column */}
         <div className="lg:col-span-2">
-          <Link to="/" className="flex items-center gap-3 mb-5">
+          <Link to="/" className="flex items-center gap-3.5 mb-5 group">
             <img
               src={logo}
               alt={name}
-              className="w-12 h-12 rounded-full object-cover border-2 border-[#60a5fa]/50 shadow-md"
+              className="w-16 h-16 rounded-full object-cover bg-white border-2 border-white/20 shadow-lg group-hover:scale-105 transition-transform"
             />
             <div>
-              <span className="text-xl font-bold text-white">{name.split(' ')[0]}</span>
-              <span className="text-xl font-bold text-[#60a5fa]"> {name.split(' ').slice(1).join(' ')}</span>
+              <span className="text-2xl font-extrabold text-white tracking-tight">{name.split(' ')[0]}</span>
+              <span className="text-2xl font-extrabold text-[#60a5fa] tracking-tight"> {name.split(' ').slice(1).join(' ')}</span>
             </div>
           </Link>
 

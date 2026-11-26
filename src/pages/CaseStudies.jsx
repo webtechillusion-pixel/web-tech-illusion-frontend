@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { FiArrowRight, FiPhone, FiMail, FiMapPin, FiFileText } from 'react-icons/fi';
+import { FiArrowRight } from 'react-icons/fi';
 import Footer from '../components/Footer';
+import Reveal from '../components/Reveal';
 
 const CaseStudies = () => {
   const studies = [
@@ -11,54 +12,66 @@ const CaseStudies = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
-      <section className="pt-32 pb-16 bg-gradient-to-br from-gray-50 to-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
-          <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
-            Our <span className="text-blue-600">Success Stories</span>
+    <div className="min-h-screen bg-[#fafbfd]">
+      <section className="relative pt-28 sm:pt-32 pb-16 overflow-hidden bg-studio-grid border-b border-slate-200/80">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(37,99,235,0.08),_transparent_55%)] pointer-events-none"></div>
+        <div className="relative max-w-7xl mx-auto px-6 lg:px-8 text-center">
+          <div className="animate-fadeIn">
+            <span className="section-badge mb-5">Case Studies</span>
+          </div>
+          <h1 className="animate-slideUp text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#090d16] mb-5">
+            Our <span className="text-[#2563eb]">Success Stories</span>
           </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            See how we've helped businesses transform and grow through innovative digital solutions.
+          <p className="animate-slideUp text-base sm:text-xl text-slate-600 max-w-3xl mx-auto" style={{ animationDelay: '90ms' }}>
+            See how we&apos;ve helped businesses transform and grow through engineered digital solutions.
           </p>
         </div>
       </section>
 
-      <section className="py-24 bg-white">
+      <section className="py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid md:grid-cols-2 gap-6">
             {studies.map((study, i) => (
-              <div key={i} className="group p-8 rounded-2xl border border-gray-100 hover:border-blue-200 hover:shadow-xl transition-all duration-500">
-                <div className="flex items-center gap-2 mb-4">
-                  <span className="px-3 py-1 bg-blue-50 text-blue-600 text-xs font-semibold rounded-full">{study.industry}</span>
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">{study.title}</h3>
-                <p className="text-gray-600 mb-4">{study.desc}</p>
-                <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+              <Reveal key={i} delay={i * 75}>
+                <div className="studio-card group p-8 rounded-2xl h-full flex flex-col justify-between">
                   <div>
-                    <div className="text-sm text-gray-500">Client</div>
-                    <div className="font-semibold text-gray-900">{study.client}</div>
+                    <div className="flex items-center gap-2 mb-4">
+                      <span className="px-3 py-1 bg-blue-50 text-[#2563eb] border border-blue-100 text-xs font-semibold rounded-full">{study.industry}</span>
+                    </div>
+                    <h3 className="text-2xl font-bold text-[#090d16] mb-2">{study.title}</h3>
+                    <p className="text-slate-600 text-sm mb-6 leading-relaxed">{study.desc}</p>
                   </div>
-                  <div className="text-right">
-                    <div className="text-sm text-gray-500">Result</div>
-                    <div className="font-bold text-green-600">{study.result}</div>
+                  <div>
+                    <div className="flex items-center justify-between pt-4 border-t border-slate-100">
+                      <div>
+                        <div className="text-xs text-slate-400">Client</div>
+                        <div className="font-semibold text-sm text-[#090d16]">{study.client}</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-xs text-slate-400">Impact</div>
+                        <div className="font-bold text-sm text-emerald-600">{study.result}</div>
+                      </div>
+                    </div>
+                    <Link to="/projects" className="inline-flex items-center text-xs text-[#2563eb] font-bold mt-5 group-hover:text-blue-700">
+                      View Full Case Study <FiArrowRight className="ml-1.5 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </Link>
                   </div>
                 </div>
-                <Link to="/projects" className="inline-flex items-center text-blue-600 font-semibold mt-4 group-hover:text-blue-700">
-                  View Full Case Study <FiArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-24 bg-gray-50">
+      <section className="py-20 bg-[#090d16]">
         <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
-          <h2 className="text-4xl font-bold text-gray-900 mb-6">Ready to Be Our Next Success Story?</h2>
-          <p className="text-xl text-gray-600 mb-10">Let's discuss how we can help transform your business.</p>
-          <Link to="/contact" className="inline-flex items-center justify-center px-8 py-4 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-all">
-            Start Your Project
-          </Link>
+          <Reveal>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">Ready to Be Our Next Success Story?</h2>
+            <p className="text-base sm:text-lg text-slate-400 mb-9">Let&apos;s discuss how we can help transform your business.</p>
+            <Link to="/contact" className="button-shine inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-semibold rounded-xl transition-all text-sm">
+              Start Your Project <FiArrowRight className="w-4 h-4" />
+            </Link>
+          </Reveal>
         </div>
       </section>
 

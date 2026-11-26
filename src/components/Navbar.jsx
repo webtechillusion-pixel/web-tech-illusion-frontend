@@ -91,16 +91,16 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-16 sm:h-20 lg:h-24">
 
           {/* Logo */}
-          <Link to="/" onClick={handleNavClick} className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+          <Link to="/" onClick={handleNavClick} className="flex items-center gap-3 sm:gap-3.5 group min-w-0">
             <div className="relative shrink-0">
               <img
                 src={logo}
                 alt={displayName}
-                className="h-11 w-11 sm:h-14 sm:w-14 lg:h-16 lg:w-16 rounded-full object-cover shadow-[0_8px_20px_rgba(37,99,235,0.2)] border-2 border-white ring-2 ring-[#dfeafc] group-hover:ring-[#93c5fd] transition-all duration-300"
+                className="h-13 w-13 sm:h-16 sm:w-16 lg:h-[72px] lg:w-[72px] rounded-full object-cover bg-white shadow-md border border-slate-200 group-hover:border-[#2563eb] group-hover:scale-[1.03] transition-all duration-300"
               />
             </div>
             <div className="leading-none min-w-0">
-              <span className="block text-base sm:text-xl lg:text-[1.35rem] font-black tracking-tight text-[#0f172a] truncate">
+              <span className="block text-lg sm:text-xl lg:text-2xl font-extrabold tracking-tight text-[#090d16] truncate">
                 {displayName}
               </span>
             </div>
@@ -168,7 +168,7 @@ const Navbar = () => {
             {contactPhone && (
               <a
                 href={`tel:${contactPhone}`}
-                className="flex items-center text-sm text-[#6b7280] hover:text-[#0f172a] font-medium transition-colors"
+                className="flex items-center text-sm text-slate-600 hover:text-slate-900 font-medium transition-colors"
               >
                 <FiPhone className="w-4 h-4 mr-1.5 text-[#2563eb]" />
                 {contactPhone}
@@ -177,7 +177,7 @@ const Navbar = () => {
             <Link
               to="/contact"
               onClick={handleNavClick}
-              className="button-shine px-6 py-2.5 bg-gradient-to-r from-[#0f172a] to-[#2563eb] text-white text-sm font-semibold rounded-xl hover:shadow-[0_12px_25px_rgba(37,99,235,0.22)] transition-all duration-300"
+              className="button-shine px-5 py-2.5 bg-[#090d16] hover:bg-[#1e293b] text-white text-sm font-semibold rounded-xl shadow-sm transition-all duration-300"
             >
               Get Started
             </Link>
@@ -236,11 +236,11 @@ const Navbar = () => {
               </div>
             ))}
 
-            <div className="pt-4 border-t border-[#dfeafc] mt-2 space-y-2.5">
+            <div className="pt-4 border-t border-slate-200 mt-2 space-y-2.5">
               {contactPhone && (
                 <a
                   href={`tel:${contactPhone}`}
-                  className="flex items-center justify-center px-4 py-3 text-sm text-[#0f172a] font-semibold bg-[#f3f8ff] rounded-xl border border-[#dfeafc]"
+                  className="flex items-center justify-center px-4 py-3 text-sm text-[#0f172a] font-semibold bg-slate-50 rounded-xl border border-slate-200"
                 >
                   <FiPhone className="w-4 h-4 mr-2 text-[#2563eb]" />
                   {contactPhone}
@@ -249,7 +249,7 @@ const Navbar = () => {
               <Link
                 to="/contact"
                 onClick={handleNavClick}
-                className="block text-center py-3.5 bg-gradient-to-r from-[#0f172a] to-[#2563eb] text-white rounded-xl font-bold text-sm shadow-md transition-all active:scale-[0.99]"
+                className="block text-center py-3.5 bg-[#090d16] text-white rounded-xl font-bold text-sm shadow-md transition-all active:scale-[0.99]"
               >
                 Get Started
               </Link>

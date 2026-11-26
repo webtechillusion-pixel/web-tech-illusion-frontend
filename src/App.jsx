@@ -7,6 +7,7 @@ import LoadingSpinner from './components/LoadingSpinner';
 import SeoHead from './components/SeoHead';
 import ScrollToTop from './components/ScrollToTop';
 import LeadPopupModal from './components/LeadPopupModal';
+import CursorSprinkle from './components/CursorSprinkle';
 import './App.css';
 
 const Home = lazy(() => import('./pages/Home'));
@@ -33,6 +34,7 @@ function App() {
       <Router>
         <ScrollToTop />
         <div className="App">
+          <CursorSprinkle />
           <SeoHead />
           <Navbar />
           <LeadPopupModal />

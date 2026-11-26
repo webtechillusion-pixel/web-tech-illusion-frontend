@@ -7,37 +7,41 @@ import {
   FiStar, FiChevronRight
 } from 'react-icons/fi';
 import Footer from '../components/Footer';
+import Reveal from '../components/Reveal';
+import GoogleReviewButton from '../components/GoogleReviewButton';
 
 const About = () => {
   return (
-    <div className="min-h-screen bg-[#f3f8ff]">
+    <div className="min-h-screen bg-[#fafbfd]">
 
 
       {/* ------ Hero ------ */}
-      <section className="relative pt-28 sm:pt-32 pb-14 sm:pb-24 overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-[#edf4ff]/60 pointer-events-none"></div>
-        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#2563eb]/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+      <section className="relative pt-28 sm:pt-32 pb-16 sm:pb-24 overflow-hidden bg-studio-grid border-b border-slate-200/80">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(37,99,235,0.08),_transparent_55%)] pointer-events-none"></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="section-badge mb-4">About Us</span>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-[#0f172a] mb-4 sm:mb-6 leading-tight break-words">
+          <div className="animate-fadeIn">
+            <span className="section-badge mb-5">About Us</span>
+          </div>
+          <h1 className="animate-slideUp text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-[#090d16] mb-5 leading-tight break-words">
             Building the <span className="text-[#2563eb]">Future</span>
           </h1>
-          <p className="text-base sm:text-xl text-[#6b7280] max-w-3xl mx-auto mb-8 sm:mb-10 leading-relaxed">
+          <p className="animate-slideUp text-base sm:text-xl text-slate-600 max-w-3xl mx-auto mb-8 sm:mb-10 leading-relaxed" style={{ animationDelay: '90ms' }}>
             We are a leading software company in Lucknow helping businesses grow with custom web development, website design, digital marketing, mobile apps, and AI-powered business solutions built for real results.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+          <div className="animate-slideUp flex flex-col sm:flex-row gap-3.5 justify-center items-center" style={{ animationDelay: '160ms' }}>
             <Link
               to="/contact"
-              className="button-shine px-8 py-3.5 sm:py-4 bg-[#0f172a] text-white font-semibold rounded-xl hover:bg-[#2d2d3a] transition-all shadow-sm text-sm sm:text-base"
+              className="button-shine px-8 py-3.5 bg-[#090d16] hover:bg-[#1e293b] text-white font-semibold rounded-xl transition-all shadow-sm text-sm sm:text-base"
             >
               Contact Us
             </Link>
             <Link
               to="/projects"
-              className="px-8 py-3.5 sm:py-4 border border-[#dfeafc] bg-white text-[#0f172a] font-semibold rounded-xl hover:border-[#2563eb] transition-all text-sm sm:text-base"
+              className="px-8 py-3.5 border border-slate-200 bg-white text-slate-900 font-semibold rounded-xl hover:border-slate-300 hover:bg-slate-50 transition-all text-sm sm:text-base"
             >
               View Our Work
             </Link>
+            <GoogleReviewButton variant="hero" />
           </div>
         </div>
       </section>
