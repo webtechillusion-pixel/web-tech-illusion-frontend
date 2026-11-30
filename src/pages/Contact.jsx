@@ -13,7 +13,7 @@ const Contact = () => {
   });
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [error, setError]     = useState('');
+  const [error, setError] = useState('');
 
   const { contactEmail, contactPhone, contactAddress } = useSettings();
 
@@ -216,8 +216,8 @@ const Contact = () => {
                   <div className="space-y-2 text-sm text-[#6b7280]">
                     {[
                       { day: 'Monday - Friday', hours: '9:00 AM - 7:00 PM' },
-                      { day: 'Saturday',        hours: '10:00 AM - 5:00 PM' },
-                      { day: 'Sunday',          hours: 'Closed' },
+                      { day: 'Saturday', hours: '10:00 AM - 5:00 PM' },
+                      { day: 'Sunday', hours: 'Closed' },
                     ].map((row, i) => (
                       <div key={i} className="flex justify-between">
                         <span>{row.day}</span>

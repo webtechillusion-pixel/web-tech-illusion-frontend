@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   FiCode, FiShoppingCart, FiFilter, FiArrowRight,
@@ -11,7 +11,7 @@ import GoogleReviewButton from '../components/GoogleReviewButton';
 
 const Projects = () => {
   const [activeFilter, setActiveFilter] = useState('All Projects');
-  const [searchTerm,   setSearchTerm]   = useState('');
+  const [searchTerm, setSearchTerm] = useState('');
 
   const projects = [
     {
@@ -123,11 +123,10 @@ const Projects = () => {
                 <button
                   key={f}
                   onClick={() => setActiveFilter(f)}
-                  className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all border ${
-                    activeFilter === f
-                      ? 'bg-[#0f172a] text-white border-[#0f172a]'
-                      : 'bg-white text-[#6b7280] border-[#dfeafc] hover:border-[#2563eb] hover:text-[#0f172a]'
-                  }`}
+                  className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all border ${activeFilter === f
+                    ? 'bg-[#0f172a] text-white border-[#0f172a]'
+                    : 'bg-white text-[#6b7280] border-[#dfeafc] hover:border-[#2563eb] hover:text-[#0f172a]'
+                    }`}
                 >
                   {f}
                 </button>
@@ -152,11 +151,10 @@ const Projects = () => {
                   />
                   <div className="absolute top-4 right-4">
                     <span
-                      className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                        project.status === 'Completed'
-                          ? 'bg-[#d1fae5] text-emerald-700'
-                          : 'bg-[#fef3c7] text-amber-700'
-                      }`}
+                      className={`px-3 py-1 rounded-full text-xs font-semibold ${project.status === 'Completed'
+                        ? 'bg-[#d1fae5] text-emerald-700'
+                        : 'bg-[#fef3c7] text-amber-700'
+                        }`}
                     >
                       {project.status}
                     </span>

@@ -284,23 +284,44 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Right Column: Editorial Dark Studio Showcase */}
+            {/* Right Column: Animated Studio Showcase */}
             <div className="relative animate-slideUp" style={{ animationDelay: '160ms' }}>
-              <div className="relative rounded-3xl bg-[#090d16] text-white p-6 sm:p-8 shadow-[0_24px_60px_-15px_rgba(9,13,22,0.35)] border border-slate-800 overflow-hidden">
-                <div className="absolute -top-20 -right-20 w-56 h-56 bg-[#2563eb]/20 rounded-full blur-3xl pointer-events-none"></div>
-                <div className="absolute -bottom-16 -left-16 w-48 h-48 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+              {/* Animated Orbital Glow Behind Hero Visual */}
+              <div className="absolute -inset-4 rounded-[2rem] opacity-60 blur-2xl pointer-events-none overflow-hidden -z-10">
+                <div className="w-full h-full bg-[conic-gradient(from_0deg,rgba(37,99,235,0.35),rgba(56,189,248,0.2),rgba(15,23,42,0.1),rgba(37,99,235,0.35))] animate-orbit-slow"></div>
+              </div>
 
-                {/* Top Window Bar */}
+              {/* Floating Top-Right Micro-Badge */}
+              <div className="hidden sm:flex absolute -top-4 -right-3 z-20 items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 shadow-lg animate-float-slow">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span className="text-[11px] font-bold text-slate-900">99.9% Uptime SLA</span>
+              </div>
+
+              <div className="animate-float relative rounded-3xl bg-[#090d16] text-white p-6 sm:p-8 shadow-[0_24px_60px_-15px_rgba(9,13,22,0.4)] border border-slate-800/90 hover:border-blue-500/40 transition-all duration-500 overflow-hidden group">
+                <div className="absolute -top-20 -right-20 w-56 h-56 bg-[#2563eb]/25 rounded-full blur-3xl pointer-events-none group-hover:bg-[#2563eb]/35 transition-colors duration-500"></div>
+                <div className="absolute -bottom-16 -left-16 w-48 h-48 bg-sky-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                {/* Top Window Bar with Animated Brand Emblem */}
                 <div className="flex items-center justify-between pb-5 mb-6 border-b border-white/10">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-3">
+                    <div className="relative">
+                      <img
+                        src={logo}
+                        alt="WebTech Illusion Studio"
+                        className="w-10 h-10 rounded-full object-cover border border-white/25 shadow-md group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#090d16] animate-pulse"></span>
+                    </div>
+                    <div>
+                      <span className="block text-xs font-bold text-white tracking-wide">WebTech Illusion</span>
+                      <span className="block text-[10px] font-mono text-sky-300/90">studio.webtechillusion.com</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
                     <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
-                    <span className="ml-2 text-[11px] font-mono text-slate-400">studio.webtechillusion.com</span>
                   </div>
-                  <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[10px] font-mono text-sky-300">
-                    99.9% Uptime SLA
-                  </span>
                 </div>
 
                 {/* Metrics Row */}
@@ -310,7 +331,7 @@ const Home = () => {
                     { value: <Counter end={50} suffix="+" />, label: 'Clients', accent: 'text-sky-400' },
                     { value: <Counter end={5} suffix="+" />, label: 'Years Exp.', accent: 'text-emerald-400' },
                   ].map((s, i) => (
-                    <div key={i} className="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5 text-center hover:bg-white/[0.07] transition-colors">
+                    <div key={i} className="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5 text-center hover:bg-white/[0.08] hover:border-white/20 transition-all duration-300">
                       <div className={`text-xl sm:text-2xl font-extrabold ${s.accent}`}>{s.value}</div>
                       <p className="text-[10px] uppercase tracking-[0.1em] text-slate-400 font-semibold mt-1">{s.label}</p>
                     </div>
@@ -325,8 +346,8 @@ const Home = () => {
                     { icon: <FiShoppingCart className="w-4 h-4" />, title: 'E-Commerce', desc: 'High-converting stores', color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20' },
                     { icon: <FiTrendingUp className="w-4 h-4" />, title: 'SEO & Ads Growth', desc: 'Data-driven ROI funnels', color: 'text-amber-400 bg-amber-500/10 border-amber-500/20' },
                   ].map((card, i) => (
-                    <div key={i} className="rounded-xl bg-white/[0.03] border border-white/10 p-3.5 hover:border-white/20 hover:bg-white/[0.06] transition-all duration-300 group flex items-start gap-3">
-                      <div className={`w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform ${card.color}`}>
+                    <div key={i} className="rounded-xl bg-white/[0.03] border border-white/10 p-3.5 hover:border-blue-400/40 hover:bg-white/[0.07] hover:-translate-y-0.5 transition-all duration-300 group/card flex items-start gap-3">
+                      <div className={`w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 group-hover/card:scale-110 transition-transform ${card.color}`}>
                         {card.icon}
                       </div>
                       <div>
@@ -338,7 +359,7 @@ const Home = () => {
                 </div>
 
                 {/* Bottom Studio Strip */}
-                <div className="rounded-2xl bg-gradient-to-r from-[#1e293b] to-[#0f172a] border border-white/10 p-4 flex items-center justify-between gap-4">
+                <div className="rounded-2xl bg-gradient-to-r from-[#1e293b] to-[#0f172a] border border-white/10 p-4 flex items-center justify-between gap-4 relative overflow-hidden">
                   <div>
                     <p className="text-[10px] uppercase tracking-[0.12em] text-slate-400 mb-1">Client Rating</p>
                     <div className="flex items-center gap-2">
@@ -694,115 +715,119 @@ const Home = () => {
       </section>
 
       {/* --- 6. CASE STUDIES --- */}
-      <section className="py-28 px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div>
-            <span className="section-badge">Proven Results</span>
-            <div className="divider text-left" style={{ margin: '16px 0' }}></div>
-            <h2 className="text-3xl sm:text-5xl font-black text-[#0f172a] tracking-tight leading-tight">
-              Featured Case Studies &<br />
-              <span className="text-[#2563eb]">Client Success Stories</span>
-            </h2>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {[
-              { id: 'all',         label: 'All Work' },
-              { id: 'web-app',     label: 'Web Platforms' },
-              { id: 'ecommerce',   label: 'E-Commerce' },
-              { id: 'mobile-app',  label: 'Mobile Apps' },
-              { id: 'ai-solution', label: 'AI Solutions' },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveWorkFilter(tab.id)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
-                  activeWorkFilter === tab.id
-                    ? 'bg-[#0f172a] text-white border-[#0f172a]'
-                    : 'bg-white text-[#6b7280] border-[#dfeafc] hover:border-[#0f172a] hover:text-[#0f172a]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {filteredProjects.map((project) => (
-            <div
-              key={project.id}
-              className="rounded-3xl border border-[#dfeafc] bg-white p-8 shadow-sm hover:shadow-md hover:border-[#2563eb] transition-all group flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#edf4ff] text-[#1d4ed8]">
-                    {project.categoryLabel}
-                  </span>
-                  <span className="text-xs font-bold bg-[#d1fae5] text-emerald-700 px-3 py-1 rounded-full">
-                    {project.metrics}
-                  </span>
-                </div>
-                <h3 className="text-2xl font-bold text-[#0f172a] mb-3 group-hover:text-[#2563eb] transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-[#6b7280] text-sm leading-relaxed mb-6">{project.desc}</p>
-                <div className="flex flex-wrap gap-2 mb-8">
-                  {project.tech.map((t, ti) => (
-                    <span key={ti} className="px-2.5 py-1 rounded-lg bg-[#f3f8ff] text-[#4b5563] text-[11px] font-mono border border-[#dfeafc]">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div className="pt-4 border-t border-[#edf4ff] flex items-center justify-between">
-                <span className="text-xs text-[#9ca3af] font-mono">
-                  Performance: <b className="text-[#2563eb]">{project.speed}</b>
-                </span>
-                <Link to="/projects" className="text-xs font-bold text-[#0f172a] hover:text-[#2563eb] flex items-center gap-1 transition-colors">
-                  Explore Case Details <FiArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
+      <section className="py-24 px-6 lg:px-8 max-w-7xl mx-auto">
+        <Reveal>
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+            <div>
+              <span className="section-badge">Proven Results</span>
+              <div className="divider text-left" style={{ margin: '14px 0' }}></div>
+              <h2 className="text-3xl sm:text-5xl font-extrabold text-[#090d16] tracking-tight leading-tight">
+                Featured Case Studies &amp;<br />
+                <span className="text-[#2563eb]">Client Success Stories</span>
+              </h2>
             </div>
+            <div className="flex flex-wrap gap-2">
+              {[
+                { id: 'all',         label: 'All Work' },
+                { id: 'web-app',     label: 'Web Platforms' },
+                { id: 'ecommerce',   label: 'E-Commerce' },
+                { id: 'mobile-app',  label: 'Mobile Apps' },
+                { id: 'ai-solution', label: 'AI Solutions' },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveWorkFilter(tab.id)}
+                  className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
+                    activeWorkFilter === tab.id
+                      ? 'bg-[#090d16] text-white border-[#090d16] shadow-xs'
+                      : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-slate-900'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {filteredProjects.map((project, idx) => (
+            <Reveal key={project.id} delay={idx * 70}>
+              <div className="studio-card rounded-2xl p-7 group flex flex-col justify-between h-full">
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 text-[#2563eb] border border-blue-100">
+                      {project.categoryLabel}
+                    </span>
+                    <span className="text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100 px-3 py-1 rounded-full">
+                      {project.metrics}
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-bold text-[#090d16] mb-2.5 group-hover:text-[#2563eb] transition-colors">
+                    {project.title}
+                  </h3>
+                  <p className="text-slate-500 text-sm leading-relaxed mb-6">{project.desc}</p>
+                  <div className="flex flex-wrap gap-2 mb-7">
+                    {project.tech.map((t, ti) => (
+                      <span key={ti} className="px-2.5 py-1 rounded-lg bg-slate-50 text-slate-600 text-[11px] font-mono border border-slate-200">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                  <span className="text-xs text-slate-400 font-mono">
+                    Performance: <b className="text-[#2563eb]">{project.speed}</b>
+                  </span>
+                  <Link to="/projects" className="text-xs font-bold text-[#090d16] hover:text-[#2563eb] flex items-center gap-1 transition-colors">
+                    Explore Case Details <FiArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       {/* --- 7. DEVELOPMENT ROADMAP --- */}
-      <section className="py-20 px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="rounded-3xl bg-[#0f172a] p-10 sm:p-16">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#2563eb] text-xs font-bold uppercase tracking-wider border border-white/10">
-              Battle-Tested Methodology
-            </span>
-            <h2 className="text-3xl sm:text-5xl font-black text-white mt-4">
-              How We Deliver <span className="text-[#2563eb]">Excellence</span>
-            </h2>
-            <p className="text-white/60 text-sm sm:text-base mt-3">
-              Our transparent 4-stage engineering sprint ensures zero surprises, on-time delivery, and bulletproof software.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { step: '01', title: 'Strategic Discovery',   badge: 'Blueprint Phase',  desc: 'Deep dive into your business goals, target audience, technical architecture, and interactive Figma wireframing.' },
-              { step: '02', title: 'UI/UX & Prototyping',   badge: 'Design System',    desc: 'High-fidelity visual design, responsive design systems, micro-interactions, and clickable user journey prototypes.' },
-              { step: '03', title: 'Agile Full-Stack Code', badge: 'Sprint Reviews',   desc: 'Sprint-based engineering using modern clean code patterns, automated QA testing, and bi-weekly client demos.' },
-              { step: '04', title: 'Zero-Downtime Launch',  badge: 'Production 24/7',  desc: 'Production deployment, speed optimisation, Google SEO indexing, and 30-day comprehensive warranty.' },
-            ].map((item, i) => (
-              <div
-                key={i}
-                className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-[#2563eb]/50 transition-all"
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-2xl font-black text-[#2563eb] font-mono">{item.step}</span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 text-white/60">{item.badge}</span>
+      <section className="py-16 px-6 lg:px-8 max-w-7xl mx-auto">
+        <Reveal>
+          <div className="rounded-3xl bg-[#090d16] p-10 sm:p-16 border border-slate-800 relative overflow-hidden">
+            <div className="absolute -top-24 right-0 w-72 h-72 bg-[#2563eb]/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div className="text-center max-w-2xl mx-auto mb-14 relative">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-sky-300 text-[11px] font-bold uppercase tracking-wider border border-white/10">
+                Battle-Tested Methodology
+              </span>
+              <h2 className="text-3xl sm:text-5xl font-extrabold text-white mt-4">
+                How We Deliver <span className="text-[#60a5fa]">Excellence</span>
+              </h2>
+              <p className="text-slate-400 text-sm sm:text-base mt-3">
+                Our transparent 4-stage engineering sprint ensures zero surprises, on-time delivery, and bulletproof software.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 relative">
+              {[
+                { step: '01', title: 'Strategic Discovery',   badge: 'Blueprint Phase',  desc: 'Deep dive into your business goals, target audience, technical architecture, and interactive Figma wireframing.' },
+                { step: '02', title: 'UI/UX & Prototyping',   badge: 'Design System',    desc: 'High-fidelity visual design, responsive design systems, micro-interactions, and clickable user journey prototypes.' },
+                { step: '03', title: 'Agile Full-Stack Code', badge: 'Sprint Reviews',   desc: 'Sprint-based engineering using modern clean code patterns, automated QA testing, and bi-weekly client demos.' },
+                { step: '04', title: 'Zero-Downtime Launch',  badge: 'Production 24/7',  desc: 'Production deployment, speed optimisation, Google SEO indexing, and 30-day comprehensive warranty.' },
+              ].map((item, i) => (
+                <div
+                  key={i}
+                  className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-blue-500/40 hover:bg-white/[0.07] transition-all duration-300"
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-2xl font-extrabold text-[#60a5fa] font-mono">{item.step}</span>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 text-slate-300">{item.badge}</span>
+                  </div>
+                  <h3 className="text-base font-bold text-white mb-2">{item.title}</h3>
+                  <p className="text-xs text-slate-400 leading-relaxed">{item.desc}</p>
                 </div>
-                <h3 className="text-base font-bold text-white mb-2">{item.title}</h3>
-                <p className="text-xs text-white/50 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* --------- 8. ENGAGEMENT MODELS & STANDARDS --------- */}
