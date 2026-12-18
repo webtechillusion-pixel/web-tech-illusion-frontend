@@ -269,9 +269,16 @@ const BlogDetail = () => {
 
           {/* Article Body */}
           <article className="bg-white rounded-3xl border border-[#dfeafc] shadow-sm p-6 sm:p-10 lg:p-12">
-            <div className="prose prose-lg max-w-none text-[#334155] leading-relaxed whitespace-pre-line font-sans text-base sm:text-lg">
-              {post.content}
-            </div>
+            {/<[a-z][\s\S]*>/i.test(post.content || '') ? (
+              <div
+                className="prose prose-lg max-w-none text-[#334155] leading-relaxed font-sans text-base sm:text-lg [&_a]:text-[#2563eb] [&_a]:underline [&_a]:font-medium hover:[&_a]:text-[#1d4ed8] [&_h1]:text-3xl [&_h1]:font-extrabold [&_h1]:text-[#0f172a] [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-[#0f172a] [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-[#0f172a] [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_blockquote]:border-l-4 [&_blockquote]:border-[#2563eb] [&_blockquote]:pl-4 [&_blockquote]:italic"
+                dangerouslySetInnerHTML={{ __html: post.content }}
+              />
+            ) : (
+              <div className="prose prose-lg max-w-none text-[#334155] leading-relaxed whitespace-pre-line font-sans text-base sm:text-lg">
+                {post.content}
+              </div>
+            )}
 
             {/* Tags Pills */}
             {post.tags && post.tags.length > 0 && (

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import SeoPanel from '../components/SeoPanel';
+import RichTextEditor from '../components/RichTextEditor';
 import { API_BASE_URL, buildApiUrl } from '../config/api';
 import './Dashboard.css';
 
@@ -283,7 +284,7 @@ const Dashboard = () => {
       const method = editingBlog ? 'PUT' : 'POST';
 
       const wordCount = blogForm.content
-        ? blogForm.content.trim().split(/\s+/).filter(Boolean).length
+        ? blogForm.content.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).filter(Boolean).length
         : 0;
       const computedReadTime = `${Math.max(1, Math.ceil(wordCount / 200))} min read`;
 
@@ -2009,67 +2010,22 @@ const Dashboard = () => {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <label className="block text-gray-800 text-xs font-bold uppercase tracking-wider">
-                    Full Content *
+                    Full Content (Rich WordPad &amp; Backlinks) *
                   </label>
                   <div className="flex items-center gap-1.5 text-xs text-gray-500">
                     <span className="px-2 py-0.5 rounded bg-gray-100 font-semibold font-mono text-purple-700">
-                      {blogForm.content ? blogForm.content.trim().split(/\s+/).filter(Boolean).length : 0} words
+                      {blogForm.content
+                        ? blogForm.content.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).filter(Boolean).length
+                        : 0}{' '}
+                      words
                     </span>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-1 p-2 bg-gray-100 border border-gray-200 rounded-t-xl text-xs text-gray-700">
-                  <button
-                    type="button"
-                    onClick={() => setBlogForm(prev => ({ ...prev, content: prev.content + '\n## Heading 2\n' }))}
-                    className="px-2.5 py-1 bg-white hover:bg-gray-200 rounded border border-gray-200 font-bold"
-                  >
-                    H2
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setBlogForm(prev => ({ ...prev, content: prev.content + '\n### Heading 3\n' }))}
-                    className="px-2.5 py-1 bg-white hover:bg-gray-200 rounded border border-gray-200 font-bold"
-                  >
-                    H3
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setBlogForm(prev => ({ ...prev, content: prev.content + ' **bold text** ' }))}
-                    className="px-2.5 py-1 bg-white hover:bg-gray-200 rounded border border-gray-200 font-bold"
-                  >
-                    B
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setBlogForm(prev => ({ ...prev, content: prev.content + ' *italic text* ' }))}
-                    className="px-2.5 py-1 bg-white hover:bg-gray-200 rounded border border-gray-200 italic"
-                  >
-                    I
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setBlogForm(prev => ({ ...prev, content: prev.content + '\n- Bullet point\n- Second point\n' }))}
-                    className="px-2.5 py-1 bg-white hover:bg-gray-200 rounded border border-gray-200"
-                  >
-                    • List
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setBlogForm(prev => ({ ...prev, content: prev.content + '\n> Quote block here\n' }))}
-                    className="px-2.5 py-1 bg-white hover:bg-gray-200 rounded border border-gray-200"
-                  >
-                    “ Quote
-                  </button>
-                </div>
-
-                <textarea
-                  required
-                  rows="8"
+                <RichTextEditor
                   value={blogForm.content}
-                  onChange={(e) => setBlogForm({ ...blogForm, content: e.target.value })}
-                  className="w-full px-4 py-3 bg-gray-50 border-x border-b border-gray-200 rounded-b-xl text-sm leading-relaxed focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 font-sans"
-                  placeholder="Write the full blog post content here..."
+                  onChange={(html) => setBlogForm((prev) => ({ ...prev, content: html }))}
+                  placeholder="Write your full blog article here. Highlight text and click Backlink to insert links..."
                 />
               </div>
 
